@@ -1,4 +1,4 @@
-This package exposes a set of typescript-ready Express Middlewares / routers to let you focus on your business logic integration.
+This package exposes a set of typescript-ready Hono Middlewares / routers to let you focus on your business logic integration.
 In this document, they are organized per Apple Service.
 
 Before using this library, a look at the Apple [Documentation for Wallet webservice](https://developer.apple.com/documentation/walletpasses/adding_a_web_service_to_update_passes) is suggested, in order to understand how the business logic should be developed and how data should be saved.
@@ -21,15 +21,15 @@ It exposes the following entry points in `package.json`:
 Therefore they can be imported in the following ways:
 
 ```js
-import { v1 } from "express-passkit-webservice";
-import { ... } from "express-passkit-webservice/v1";
-import logRouter from "express-passkit-webservice/v1/log.js";
+import { v1 } from "hono-passkit-webservice";
+import { ... } from "hono-passkit-webservice/v1";
+import logRouter from "hono-passkit-webservice/v1/log.js";
 ```
 
-and can be added to Express in the following way, through the direct entry point:
+and can be added to your Hono instance in the following way, through the direct entry point:
 
 ```js
-app.use((await import("express-passkit-webservice/v1/registration.js").default({
+app.route("/", (await import("hono-passkit-webservice/v1/registration.js").default({
    ...middlewareOpts
 }));
 ```
@@ -37,9 +37,9 @@ app.use((await import("express-passkit-webservice/v1/registration.js").default({
 or
 
 ```js
-import registrationRouter from "express-passkit-webservice/v1/registration.js";
+import registrationRouter from "hono-passkit-webservice/v1/registration.js";
 
-app.use(registrationRouter({
+app.route("/", registrationRouter({
    ...middlwareOpts
 }));
 ```
@@ -47,7 +47,7 @@ app.use(registrationRouter({
 > [!NOTE]  
 > Custom prefixes can be used as well, like follows. However, you need to pay attention that your `pass.json` will include such custom prefix as well, inside the `webServiceURL`
 > ```js
-> import registrationRouter from "express-passkit-webservice/v1/registration.js";
+> import registrationRouter from "hono-passkit-webservice/v1/registration.js";
 >
 > app.use("/apple/wallet/", registrationRouter({
 >    ...middlewareOpts
@@ -72,7 +72,7 @@ ___
  - https://developer.apple.com/documentation/walletpasses/register_a_pass_for_update_notifications
  - https://developer.apple.com/documentation/walletpasses/unregister_a_pass_for_update_notifications
 
-**Entrypoint**: `express-passkit-webservice/v1/registration.js`.
+**Entrypoint**: `hono-passkit-webservice/v1/registration.js`.
 
 **Description**:
 
@@ -114,7 +114,7 @@ tokenVerifier?(token: string): PromiseLike<boolean>;
 **References**:
  - https://developer.apple.com/documentation/walletpasses/send_an_updated_pass
 
-**Entrypoint**: `express-passkit-webservice/v1/update.js`.
+**Entrypoint**: `hono-passkit-webservice/v1/update.js`.
 
 **Description**:
 
@@ -156,7 +156,7 @@ tokenVerifier?(token: string): PromiseLike<boolean>;
 **References**:
  - https://developer.apple.com/documentation/walletpasses/get_the_list_of_updatable_passes
 
-**Entrypoint**: `express-passkit-webservice/v1/list.js`.
+**Entrypoint**: `hono-passkit-webservice/v1/list.js`.
 
 **Description**:
 
@@ -191,7 +191,7 @@ onListRetrieve(deviceLibraryIdentifier: string, passTypeIdentifier: string, filt
 **References**:
  - https://developer.apple.com/documentation/walletpasses/log_a_message
 
-**Entrypoint**: `express-passkit-webservice/v1/log.js`.
+**Entrypoint**: `hono-passkit-webservice/v1/log.js`.
 
 **Description**:
 
